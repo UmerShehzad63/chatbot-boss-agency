@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BOSS LIVE AGENCY — AI Assistant</title>
+  <meta name="description" content="Interactive AI chatbot demo for BOSS LIVE AGENCY trained on official creator management, 26 global regions, TikTok Agency Ad Accounts, fulfillment, terms, and FAQs.">
+  <meta name="theme-color" content="#060709">
+  <link rel="icon" href="https://bossliveagency.com/wp-content/uploads/2025/07/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-rings"></div>
+    <div class="ambient-glow"></div>
+  </div>
+
+  <!-- Minimal Slim Header -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="https://bossliveagency.com/" target="_blank" rel="noopener" aria-label="BOSS LIVE AGENCY home">
+        <img
+          src="https://bossliveagency.com/wp-content/uploads/2025/07/final-png.png"
+          alt="BOSS LIVE AGENCY"
+          height="22"
+          onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex';"
+        >
+        <span class="brand-fallback"><strong>BOSS</strong><span>LIVE</span></span>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="brand-tag">AI</span>
+      </a>
+
+      <div class="nav-tabs" role="tablist" aria-label="Workspace views">
+        <button type="button" class="nav-tab" role="tab" id="tab-assistant" aria-selected="true" data-view="assistant">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z"/></svg>
+          <span>Assistant</span>
+        </button>
+        <button type="button" class="nav-tab" role="tab" id="tab-regions" aria-selected="false" data-view="regions">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <span>Regions</span>
+          <span class="tab-count">26</span>
+        </button>
+        <button type="button" class="nav-tab" role="tab" id="tab-widget" aria-selected="false" data-view="widget">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 18v3"/><path d="M14 11h3v3h-3z"/></svg>
+          <span>Site Widget</span>
+        </button>
+      </div>
+
+      <div class="topbar-right">
+        <button type="button" class="ghost-btn" id="topbar-reset" hidden>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+          <span>New chat</span>
+        </button>
+        <a class="ext-link" href="https://bossliveagency.com/" target="_blank" rel="noopener">
+          <span>bossliveagency.com</span>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <!-- VIEW 1: Command-First AI Assistant -->
+    <section class="panel-view" id="panel-assistant" role="tabpanel" aria-labelledby="tab-assistant">
+      <div class="assistant-shell" id="assistant-shell">
+        <!-- Active Thread (hidden until first message) -->
+        <div class="chat-thread" id="chat-thread" aria-live="polite" hidden></div>
+
+        <!-- Centered Welcome Hero + Composer Dock -->
+        <div class="assistant-center">
+          <div class="welcome-head" id="welcome-head">
+            <div class="eyebrow-pill">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              <span>Official Knowledge &middot; bossliveagency.com</span>
+            </div>
+            <h1 class="hero-title">Ask <span class="accent-lime">BOSS</span> AI anything.</h1>
+            <p class="hero-sub">Creator management, 26 regional TikTok apply links, Agency Ad Accounts &amp; fulfillment.</p>
+          </div>
+
+          <!-- Single Command Composer (centered on empty, docked bottom when chatting) -->
+          <div class="composer-wrap" id="composer-wrap">
+            <form class="composer-shell" id="main-form">
+              <textarea
+                id="main-input"
+                rows="1"
+                placeholder="Ask about joining, your country (Dubai, UK, USA), Ad Accounts, fees..."
+                aria-label="Ask BOSS AI"
+              ></textarea>
+              <div class="composer-bar">
+                <div class="composer-tools">
+                  <button type="button" class="tool-chip" data-quick="Start Creator Pre-Check">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    <span>Creator Pre-Check</span>
+                  </button>
+                  <button type="button" class="tool-chip" data-quick="Start Brand Ad Inquiry">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
+                    <span>Brand Ad Inquiry</span>
+                  </button>
+                  <button type="button" class="tool-chip" id="open-regions-btn">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                    <span>Browse 26 Regions</span>
+                  </button>
+                </div>
+                <div class="composer-submit-group">
+                  <kbd class="kbd-hint" aria-hidden="true">&#8629;</kbd>
+                  <button type="submit" class="send-btn" aria-label="Send message">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+                  </button>
+                </div>
+              </div>
+            </form>
+            <div class="composer-meta">
+              Local browser demo &middot; No data leaves this device &middot; Verified from bossliveagency.com
+            </div>
+          </div>
+
+          <!-- 2x2 Minimal Bento Suggestion Cards -->
+          <div class="bento-wrap" id="welcome-cards">
+            <div class="bento-grid">
+              <button type="button" class="bento-card" data-quick="What are the benefits vs going LIVE solo?">
+                <span class="bento-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v6c0 5-3.5 7.5-8 8-4.5-.5-8-3-8-8V7l8-4z"/><path d="M9 12l2 2 4-4"/></svg>
+                </span>
+                <span class="bento-copy">
+                  <strong>With BOSS vs Going Solo</strong>
+                  <span>Compare all 8 official creator perks</span>
+                </span>
+              </button>
+              <button type="button" class="bento-card" data-quick="I am in Dubai, how do I apply?">
+                <span class="bento-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                </span>
+                <span class="bento-copy">
+                  <strong>Check My Country's Apply Link</strong>
+                  <span>Try: &ldquo;I am in Dubai, how do I apply?&rdquo;</span>
+                </span>
+              </button>
+              <button type="button" class="bento-card" data-quick="Tell me about TikTok Agency Ad Accounts and top-up">
+                <span class="bento-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+                </span>
+                <span class="bento-copy">
+                  <strong>TikTok Agency Ad Accounts</strong>
+                  <span>No account fee, 55+ markets &amp; top-ups</span>
+                </span>
+              </button>
+              <button type="button" class="bento-card" data-quick="What is your brand deal commission and can I quit anytime?">
+                <span class="bento-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15h6"/><path d="M9 11h3"/></svg>
+                </span>
+                <span class="bento-copy">
+                  <strong>Commission, Payouts &amp; Quitting</strong>
+                  <span>10&ndash;50% brand deals, 30-day payouts &amp; safety</span>
+                </span>
+              </button>
+            </div>
+
+            <div class="metrics-strip" aria-label="Published agency highlights">
+              <span><strong>1,000+</strong> Creators</span>
+              <span class="sep" aria-hidden="true">&middot;</span>
+              <span><strong>26</strong> Global Regions</span>
+              <span class="sep" aria-hidden="true">&middot;</span>
+              <span><strong>&pound;0</strong> Creator Join Fee</span>
+              <span class="sep" aria-hidden="true">&middot;</span>
+              <span><strong>55+</strong> Ad Markets</span>
+              <span class="sep" aria-hidden="true">&middot;</span>
+              <span><strong>24/7</strong> Support (&lt;2h WhatsApp)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: Searchable 26-Region Directory -->
+    <section class="panel-view" id="panel-regions" role="tabpanel" aria-labelledby="tab-regions" hidden>
+      <div class="page-container">
+        <div class="page-head">
+          <div class="eyebrow-pill eyebrow-pill--subtle">
+            <span>Global Coverage &middot; Official TikTok Links</span>
+          </div>
+          <h2 class="page-title">Official TikTok LIVE Regions</h2>
+          <p class="page-sub">Search any country or city across all 26 regions covered by BOSS LIVE AGENCY.</p>
+        </div>
+
+        <div class="region-controls">
+          <div class="search-field">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input
+              type="search"
+              id="region-search"
+              placeholder="Search country or city (e.g., Dubai, UK, USA, Brazil, Germany, Spain)..."
+              aria-label="Search regions by country or city"
+            >
+          </div>
+          <div class="filter-pills" role="group" aria-label="Filter regions by onboarding method">
+            <button type="button" class="filter-pill is-active" data-region-filter="all">All <span>26</span></button>
+            <button type="button" class="filter-pill" data-region-filter="direct">Direct TikTok Link <span>18</span></button>
+            <button type="button" class="filter-pill" data-region-filter="form">Contact Form <span>8</span></button>
+          </div>
+        </div>
+
+        <div class="region-status">
+          <span id="region-count">Showing 26 of 26 regions</span>
+          <a href="https://bossliveagency.com/our-regions/" target="_blank" rel="noopener">Source: bossliveagency.com/our-regions/ &#8599;</a>
+        </div>
+
+        <div class="region-grid" id="region-grid"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: Website Embed Widget Preview -->
+    <section class="panel-view" id="panel-widget" role="tabpanel" aria-labelledby="tab-widget" hidden>
+      <div class="page-container page-container--wide">
+        <div class="page-head">
+          <div class="eyebrow-pill eyebrow-pill--subtle">
+            <span>Drop-In Embed Preview</span>
+          </div>
+          <h2 class="page-title">Website Widget Preview</h2>
+          <p class="page-sub">See how BOSS AI sits cleanly on bossliveagency.com as a floating assistant without blocking page content.</p>
+        </div>
+
+        <!-- Realistic Dark Browser Frame Mockup -->
+        <div class="browser-frame">
+          <div class="browser-chrome" aria-hidden="true">
+            <div class="browser-dots"><span></span><span></span><span></span></div>
+            <div class="browser-url">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <span>bossliveagency.com</span>
+            </div>
+            <div class="browser-spacer"></div>
+          </div>
+
+          <div class="site-preview">
+            <div class="preview-rings" aria-hidden="true"></div>
+            <nav class="preview-nav" aria-label="Mock site navigation">
+              <img src="https://bossliveagency.com/wp-content/uploads/2025/07/final-png.png" alt="BOSS LIVE AGENCY" height="20" onerror="this.style.display='none';">
+              <div class="preview-links" aria-hidden="true">
+                <span>TikTok Agency</span>
+                <span>Our Clients</span>
+                <span>Our Services</span>
+                <span>About Us</span>
+              </div>
+              <span class="preview-cta-sm" aria-hidden="true">Contact Us</span>
+            </nav>
+
+            <div class="preview-hero">
+              <span class="preview-eyebrow">We're Officially in USA Now</span>
+              <h3>Become a <span class="accent-lime">BOSS</span> with<br><span class="accent-lime">BOSS LIVE AGENCY</span></h3>
+              <p>Now enrolling creators for BOSS LIVE AGENCY across 26 global regions.</p>
+              <a class="preview-apply" href="https://bossliveagency.com/our-regions/" target="_blank" rel="noopener">Apply &#8594;</a>
+            </div>
+
+            <!-- Live Floating Interactive Widget INSIDE the Preview Stage -->
+            <div class="embed-widget" id="embed-widget" role="region" aria-label="BOSS AI Website Widget">
+              <div class="embed-head">
+                <div class="embed-head-left">
+                  <span class="boss-mark boss-mark--sm" aria-hidden="true">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8L12 2z"/></svg>
+                  </span>
+                  <div>
+                    <div class="embed-title">BOSS AI</div>
+                    <div class="embed-sub"><span class="pulse-dot pulse-dot--xs" aria-hidden="true"></span>Instant answers</div>
+                  </div>
+                </div>
+                <div class="embed-head-actions">
+                  <button type="button" class="icon-mini" id="widget-reset" aria-label="Reset widget chat" title="Reset chat">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+                  </button>
+                  <button type="button" class="icon-mini" id="widget-collapse" aria-label="Minimize widget" title="Minimize">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12h12"/></svg>
+                  </button>
+                </div>
+              </div>
+              <div class="embed-messages" id="widget-messages" aria-live="polite"></div>
+              <div class="embed-starters" id="widget-starters">
+                <button type="button" data-widget-q="I am in Dubai, how do I apply?">Dubai apply link</button>
+                <button type="button" data-widget-q="Tell me about TikTok Agency Ad Accounts and top-up">Ad Accounts</button>
+                <button type="button" data-widget-q="Is it free to join &amp; what are the requirements?">Requirements</button>
+              </div>
+              <form class="embed-form" id="widget-form">
+                <input type="text" id="widget-input" placeholder="Ask BOSS AI anything..." autocomplete="off" aria-label="Message BOSS AI widget">
+                <button type="submit" class="send-btn send-btn--sm" aria-label="Send widget message">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+                </button>
+              </form>
+            </div>
+
+            <button type="button" class="embed-fab" id="embed-fab" hidden aria-expanded="false" aria-controls="embed-widget">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              <span>Ask BOSS AI</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Copyable Embed Snippet Card -->
+        <div class="snippet-card">
+          <div class="snippet-meta">
+            <strong>Demo Embed Snippet</strong>
+            <span>Drop one line before &lt;/body&gt; on WordPress / Elementor</span>
+          </div>
+          <div class="snippet-code-row">
+            <code id="embed-snippet">&lt;script src="https://umershehzad63.github.io/boss-live-agency-chatbot/embed.js" defer&gt;&lt;/script&gt;</code>
+            <button type="button" class="copy-btn" id="copy-snippet-btn">Copy snippet</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <span><strong>BOSS LIVE AGENCY</strong> &middot; WDHPDH LTD (UK Co. 14695678) &middot; Birmingham, UK</span>
+    <span>Interactive Demo by <strong>Zen Automation</strong> &middot; <a href="mailto:boss@bossliveagency.com">boss@bossliveagency.com</a></span>
+  </footer>
+
+  <script src="assets/knowledge.js"></script>
+  <script src="assets/chatbot.js"></script>
+</body>
+</html>
