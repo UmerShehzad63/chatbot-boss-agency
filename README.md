@@ -4,7 +4,7 @@ Interactive demo chatbot styled with a minimal dark-mode AI interface inspired b
 
 ## Live Demo
 Once GitHub Pages is enabled on `main` (via `.github/workflows/pages.yml`), this demo publishes automatically at:
-`https://umershehzad63.github.io/boss-live-agency-chatbot/`
+`https://umershehzad63.github.io/chatbot-boss-agency/`
 
 ## Three-View Workspace
 1. **Assistant** — Command-first centered composer with a `2×2` bento suggestion grid that smoothly transitions into a distraction-free editorial thread featuring source citation pills, contextual follow-up chips, an 8-row **With BOSS vs Going Solo** comparison table, regional link detection, and 3-step guided intakes (**Creator Pre-Check** & **Brand Ad Inquiry**).
