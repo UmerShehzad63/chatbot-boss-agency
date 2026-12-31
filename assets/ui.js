@@ -300,6 +300,8 @@ if (embedded) {
 }
 
 paint();
+// The page ships with the input locked, so nothing typed early is lost.
+$("input").disabled = $("send").disabled = false;
 
 if (!embedded) {
   const fallback = () => $("stage").replaceChildren(el("img", { src: "assets/img/avatar.png", alt: "" }));

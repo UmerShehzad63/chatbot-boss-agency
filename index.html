@@ -10,6 +10,10 @@
   <meta name="boss-ai-endpoint" content="/api/chat">
   <link rel="icon" href="assets/img/avatar.png">
   <link rel="preload" href="assets/fonts/jakarta.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="modulepreload" href="assets/ui.js">
+  <link rel="modulepreload" href="assets/engine.js">
+  <link rel="modulepreload" href="assets/answers.js">
+  <link rel="modulepreload" href="assets/knowledge.js">
   <link rel="stylesheet" href="assets/styles.css">
 </head>
 <body>
@@ -41,8 +45,8 @@
         <div class="log" id="log" role="log" aria-live="polite"></div>
       </div>
       <form class="composer" id="composer">
-        <input id="input" type="text" autocomplete="off" maxlength="400" enterkeyhint="send">
-        <button type="submit" id="send"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+        <input id="input" type="text" autocomplete="off" maxlength="400" enterkeyhint="send" disabled>
+        <button type="submit" id="send" disabled><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
       </form>
       <p class="privacy" id="privacy"></p>
     </section>

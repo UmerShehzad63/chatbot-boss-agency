@@ -26,7 +26,13 @@ Main topics have written answers. Anything else goes to an AI model if a key is 
 
 ## Put it online
 
-GitHub Pages serves the chat, and pushing to `main` publishes it. Pages cannot hold a secret key, so online AI answers need the handler running separately, for example on Cloudflare Workers:
+The main version runs on Vercel at https://boss-live-ai.vercel.app, with AI answers. `AI_KEY` is stored in the Vercel project settings. To publish changes:
+
+```bash
+npx vercel deploy --prod
+```
+
+GitHub Pages also serves a copy whenever `main` is pushed. Pages cannot hold a secret key, so that copy has no AI answers unless the handler runs separately, for example on Cloudflare Workers:
 
 ```bash
 cd server
@@ -39,7 +45,7 @@ Set the Worker's address in the `boss-ai-endpoint` tag in `index.html`, and the 
 ## Add it to a website
 
 ```html
-<script src="https://umershehzad63.github.io/chatbot-boss-agency/embed.js" defer></script>
+<script src="https://boss-live-ai.vercel.app/embed.js" defer></script>
 ```
 
 ## Where things are
@@ -51,6 +57,6 @@ Set the Worker's address in the `boss-ai-endpoint` tag in `index.html`, and the 
 | `assets/engine.js` | Works out what a message is asking |
 | `assets/ui.js` | Chat page and guided forms |
 | `assets/avatar.js` | The 3D character (Three.js, MIT licence) |
-| `server/` | AI handler and local server |
+| `server/`, `api/` | AI handler, local server and Vercel entry point |
 
 When the agency changes a fee, link or policy, update `knowledge.js` and `answers.js`.
