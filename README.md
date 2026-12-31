@@ -1,27 +1,56 @@
-# BOSS LIVE AGENCY — AI Assistant Demo Chatbot
+# BOSS AI
 
-Interactive demo chatbot styled with a minimal dark-mode AI interface inspired by **Linear, Perplexity, and Raycast AI** fused with **BOSS LIVE AGENCY's** authentic obsidian (`#060709`) and electric lime (`#BFF747`) brand identity (`Plus Jakarta Sans`), populated strictly from live published information on [bossliveagency.com](https://bossliveagency.com/).
+A chat assistant demo for [BOSS LIVE AGENCY](https://bossliveagency.com/). It is built mainly for TikTok LIVE creators, with a smaller path for brands, in English, Roman Urdu and Arabic.
 
-## Live Demo
-Once GitHub Pages is enabled on `main` (via `.github/workflows/pages.yml`), this demo publishes automatically at:
-`https://umershehzad63.github.io/chatbot-boss-agency/`
+## Run it
 
-## Three-View Workspace
-1. **Assistant** — Command-first centered composer with a `2×2` bento suggestion grid that smoothly transitions into a distraction-free editorial thread featuring source citation pills, contextual follow-up chips, an 8-row **With BOSS vs Going Solo** comparison table, regional link detection, and 3-step guided intakes (**Creator Pre-Check** & **Brand Ad Inquiry**).
-2. **Regions (26)** — Instant searchable and filterable directory covering all **26 regions** from `/our-regions/`, including all **18 active direct TikTok apply links** and 8 Contact Form onboarding regions, with 1-click **Ask AI** routing.
-3. **Site Widget** — Realistic dark preview of `bossliveagency.com` showing the floating BOSS AI widget live in place (collapsible) plus a copyable embed snippet card.
+Needs Node 22 or newer. There is nothing to install.
 
-## Verified Knowledge Base (`assets/knowledge.js`)
-- Legal & leadership details (`WDHPDH LTD t/a BOSS LIVE AGENCY`, UK Co. `14695678`, led by Boss Naveed, Birmingham UK)
-- TikTok LIVE Creator Management, 26 regions (18 active TikTok short-links), and 8-row comparison table
-- TikTok Agency Ad Accounts (Wise / Payoneer / Bank Transfer, 55+ markets, frozen funds policy, free Dropshipping Course), TikTok Ads Services, Fulfillment (1,000–50,000 shipments/mo), Buy TikTok Followers (10k/50k/100k), and 6 Digital Marketing services
-- Eligibility, commission (10%–50%), 30-day payout/notice terms, stats, testimonials, tournaments/events, careers, contact & socials
-
-## Local Preview
 ```bash
-python -m http.server 8766
+npm start        # http://localhost:8766
+npm test
 ```
-Open `http://localhost:8766/`.
 
----
-*Interactive demo built by Zen Automation using publicly available information from bossliveagency.com.*
+- `/` is the full chat
+- `/widget.html` shows the chat as a bubble on a sample page
+
+## Turn on AI answers
+
+Main topics have written answers. Anything else goes to an AI model if a key is set; without one, the bot says it doesn't know and points to the contact form.
+
+1. Create a free key at [console.groq.com/keys](https://console.groq.com/keys)
+2. Copy `.env.example` to `.env` and set `AI_KEY`
+3. Restart with `npm start`
+
+`.env` is ignored by git. Free limits are small (about 100 requests a day when checked in December 2026).
+
+## Put it online
+
+GitHub Pages serves the chat, and pushing to `main` publishes it. Pages cannot hold a secret key, so online AI answers need the handler running separately, for example on Cloudflare Workers:
+
+```bash
+cd server
+npx wrangler secret put AI_KEY
+npx wrangler deploy
+```
+
+Set the Worker's address in the `boss-ai-endpoint` tag in `index.html`, and the site's address in `server/wrangler.toml`.
+
+## Add it to a website
+
+```html
+<script src="https://umershehzad63.github.io/chatbot-boss-agency/embed.js" defer></script>
+```
+
+## Where things are
+
+| File | Purpose |
+|---|---|
+| `assets/knowledge.js` | Facts, regions, links and the AI's brief |
+| `assets/answers.js` | Every written answer, in three languages |
+| `assets/engine.js` | Works out what a message is asking |
+| `assets/ui.js` | Chat page and guided forms |
+| `assets/avatar.js` | The 3D character (Three.js, MIT licence) |
+| `server/` | AI handler and local server |
+
+When the agency changes a fee, link or policy, update `knowledge.js` and `answers.js`.

@@ -1,0 +1,8 @@
+name = "boss-ai"
+main = "handler.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+AI_URL = "https://api.groq.com/openai/v1/chat/completions"
+AI_MODEL = "openai/gpt-oss-120b"
+ALLOWED_ORIGIN = "https://umershehzad63.github.io"

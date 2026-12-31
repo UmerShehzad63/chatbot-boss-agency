@@ -1,144 +1,100 @@
-/* ==========================================================================
-   BOSS LIVE AGENCY — Verified Knowledge Base
-   Source: https://bossliveagency.com/ (live site crawl — zero invented facts)
-   ========================================================================== */
+// Facts published on bossliveagency.com, checked 31 Dec 2026.
+// Used by the chat page, the AI handler and the tests.
 
-window.BOSS_KNOWLEDGE = {
-  agency: {
-    name: "BOSS LIVE AGENCY",
-    legalName: "WDHPDH LTD t/a BOSS LIVE AGENCY",
-    companyNumber: "14695678",
-    vat: "GB505381411",
-    leader: "Boss Naveed",
-    address: "Morgan Reach House, 136 Hagley Road, Edgbaston, Birmingham, England, B16 9NX",
-    website: "https://bossliveagency.com/",
-    email: "boss@bossliveagency.com",
-    phonePrivacy: "+972 58 579 7620",
-    whatsappChannel: "https://whatsapp.com/channel/0029VbAxF7SIiRoqnL39jo3h",
-    logoUrl: "https://bossliveagency.com/wp-content/uploads/2025/07/final-png.png",
-    contactForm: "https://bossliveagency.com/contact-us/",
-    regionsPage: "https://bossliveagency.com/our-regions/",
-    careersPage: "https://bossliveagency.com/careers/",
-    fulfillmentPage: "https://bossliveagency.com/fulfillment-by-boss-ads-agency/",
-    followersPage: "https://bossliveagency.com/buy-tiktok-followers/",
-    adAccountPage: "https://bossliveagency.com/tiktok-ads-account/",
-    adsServicesPage: "https://bossliveagency.com/tiktok-ads-services/",
-    liveCreatorsPage: "https://bossliveagency.com/tiktok-live-content-creators/",
-    successStoriesPage: "https://bossliveagency.com/success-stories/",
-    faqsPage: "https://bossliveagency.com/faqs/",
-    termsPage: "https://bossliveagency.com/terms-conditions/",
-    privacyPage: "https://bossliveagency.com/privacy-policy/",
-    tagline: "Become a BOSS with BOSS LIVE AGENCY",
-    subtitle: "The Best TikTok Agency for Smarter, Faster Growth",
-    socials: {
-      tiktok: "https://www.tiktok.com/@bossliveagency_uk",
-      instagram: "https://www.instagram.com/bossliveagency",
-      facebook: "https://www.facebook.com/bossliveagency",
-      youtube: "https://www.youtube.com/@BossliveAgencyuk",
-      x: "https://x.com/bossliveagency",
-      linkedin: "http://linkedin.com/company/boss-live-agency",
-      pinterest: "https://www.pinterest.com/boss_live_agency/",
-      gmbReview: "https://g.page/r/CRJf-ckJKHHkEAI/review",
-    },
-  },
+const SITE = "https://bossliveagency.com";
 
-  sources: {
-    home: { label: "bossliveagency.com", href: "https://bossliveagency.com/" },
-    liveCreators: { label: "LIVE Creators", href: "https://bossliveagency.com/tiktok-live-content-creators/" },
-    regions: { label: "Our Regions (26)", href: "https://bossliveagency.com/our-regions/" },
-    adAccount: { label: "Agency Ad Accounts", href: "https://bossliveagency.com/tiktok-ads-account/" },
-    adsServices: { label: "TikTok Ads Services", href: "https://bossliveagency.com/tiktok-ads-services/" },
-    fulfillment: { label: "Fulfillment", href: "https://bossliveagency.com/fulfillment-by-boss-ads-agency/" },
-    followers: { label: "Buy Followers", href: "https://bossliveagency.com/buy-tiktok-followers/" },
-    faqs: { label: "FAQs", href: "https://bossliveagency.com/faqs/" },
-    terms: { label: "Terms & Conditions", href: "https://bossliveagency.com/terms-conditions/" },
-    successStories: { label: "Success Stories", href: "https://bossliveagency.com/success-stories/" },
-    careers: { label: "Careers", href: "https://bossliveagency.com/careers/" },
-    contact: { label: "Contact Us", href: "https://bossliveagency.com/contact-us/" },
-    whatsapp: { label: "WhatsApp Channel", href: "https://whatsapp.com/channel/0029VbAxF7SIiRoqnL39jo3h" },
-  },
-
-  comparison: [
-    { feature: "Get Paid Through Livestream Gifts", withBoss: true, withoutBoss: true },
-    { feature: "Official Agency Support", withBoss: true, withoutBoss: false },
-    { feature: "Direct TikTok Feedback", withBoss: true, withoutBoss: false },
-    { feature: "1-on-1 Coaching", withBoss: true, withoutBoss: false },
-    { feature: "Access to TikTok Events & Campaigns", withBoss: true, withoutBoss: false },
-    { feature: "Chance to Join a Creator Community", withBoss: true, withoutBoss: false },
-    { feature: "Try New Features Early", withBoss: true, withoutBoss: false },
-    { feature: "Chance to Get Featured by TikTok", withBoss: true, withoutBoss: false },
-  ],
-
-  /* 26 regions from /our-regions/ (18 active TikTok links + 8 listed without direct link yet) */
-  regions: [
-    { code: "US+", name: "USA & Territories", countries: "United States, Puerto Rico, U.S. Virgin Islands, Guam, American Samoa, Northern Mariana Islands, U.S. Outlying Islands", url: "https://www.tiktok.com/t/ZTMFagshn/", keywords: ["usa", "us", "united states", "america", "new york", "los angeles", "miami", "chicago", "texas", "california", "puerto rico", "guam", "virgin islands"] },
-    { code: "UK+", name: "United Kingdom & Ireland+", countries: "United Kingdom, Ireland, Guernsey, Gibraltar, Isle of Man, Jersey, Malta, Congo - Kinshasa, Svalbard & Jan Mayen", url: "https://www.tiktok.com/t/ZMSkbJMHc/", keywords: ["uk", "united kingdom", "england", "britain", "london", "birmingham", "manchester", "scotland", "wales", "ireland", "dublin", "malta", "jersey", "guernsey", "gibraltar"] },
-    { code: "MENA", name: "Middle East & North Africa", countries: "UAE, Saudi Arabia, Qatar, Kuwait, Bahrain, Oman, Egypt, Jordan, Iraq, Lebanon, Morocco, Algeria, Tunisia, Libya, Yemen, Sudan, Somalia, Mauritania, Djibouti, Comoros, Palestinian Territories", url: "https://www.tiktok.com/t/ZMSrbNp4k/", keywords: ["mena", "uae", "dubai", "abu dhabi", "sharjah", "emirates", "saudi", "saudi arabia", "riyadh", "jeddah", "qatar", "doha", "kuwait", "bahrain", "oman", "egypt", "cairo", "jordan", "iraq", "lebanon", "morocco", "algeria", "tunisia", "libya", "yemen", "sudan", "somalia", "palestine"] },
-    { code: "BR", name: "Brazil", countries: "Brazil", url: "https://www.tiktok.com/t/ZSBDE56sR/", keywords: ["brazil", "brasil", "sao paulo", "rio"] },
-    { code: "AU+", name: "Australia & Oceania", countries: "Australia, New Zealand, Fiji, Papua New Guinea, Samoa, Tonga & Pacific Islands", url: "https://www.tiktok.com/t/ZSBAUtSk9/", keywords: ["australia", "sydney", "melbourne", "new zealand", "auckland", "fiji", "samoa", "tonga", "oceania", "papua"] },
-    { code: "JP", name: "Japan", countries: "Japan", url: "https://www.tiktok.com/t/ZMARLRR7a/", keywords: ["japan", "tokyo", "osaka"] },
-    { code: "KR", name: "South Korea", countries: "South Korea", url: "https://www.tiktok.com/t/ZSBDoou27/", keywords: ["south korea", "korea", "seoul"] },
-    { code: "ID", name: "Indonesia", countries: "Indonesia", url: "https://www.tiktok.com/t/ZMSBLX4xE/", keywords: ["indonesia", "jakarta", "bali"] },
-    { code: "MY", name: "Malaysia", countries: "Malaysia", url: "https://www.tiktok.com/t/ZMSXDSwsW/", keywords: ["malaysia", "kuala lumpur"] },
-    { code: "PH", name: "Philippines", countries: "Philippines", url: "https://www.tiktok.com/t/ZSBU1QfK9/", keywords: ["philippines", "manila", "cebu"] },
-    { code: "VN", name: "Vietnam", countries: "Vietnam", url: "https://www.tiktok.com/t/ZSBU1gbcR/", keywords: ["vietnam", "hanoi", "ho chi minh"] },
-    { code: "CCA", name: "Caucasus & Central Asia", countries: "Armenia, Azerbaijan, Belarus, Georgia, Kazakhstan, Kyrgyzstan, Moldova, Tajikistan, Turkmenistan, Ukraine, Uzbekistan", url: "https://www.tiktok.com/t/ZMARLA6sY/", keywords: ["armenia", "azerbaijan", "belarus", "georgia", "kazakhstan", "kyrgyzstan", "moldova", "tajikistan", "turkmenistan", "ukraine", "uzbekistan", "cca"] },
-    { code: "FR+", name: "France & Territories", countries: "France, French Guiana, Monaco, New Caledonia, French Polynesia, Réunion", url: "https://www.tiktok.com/t/ZSBDoUfay/", keywords: ["france", "paris", "monaco", "french guiana", "reunion"] },
-    { code: "PL", name: "Poland", countries: "Poland", url: "https://www.tiktok.com/t/ZSBU1obB8/", keywords: ["poland", "warsaw", "krakow"] },
-    { code: "IT+", name: "Italy & San Marino", countries: "Italy, San Marino", url: "https://www.tiktok.com/t/ZSBkWQjDj/", keywords: ["italy", "rome", "milan", "san marino"] },
-    { code: "RO", name: "Romania", countries: "Romania", url: "https://www.tiktok.com/t/ZSBU1b7bL/", keywords: ["romania", "bucharest"] },
-    { code: "TR", name: "Türkiye", countries: "Türkiye (Turkey)", url: "https://www.tiktok.com/t/ZMSVc6W1U/", keywords: ["turkey", "turkiye", "istanbul", "ankara"] },
-    { code: "BK", name: "Balkans & Greece", countries: "Croatia, Serbia, Montenegro, Bosnia and Herzegovina, Greece, Slovenia, Albania, Bulgaria, North Macedonia", url: "https://www.tiktok.com/t/ZMS3kqvvY/", keywords: ["croatia", "serbia", "montenegro", "bosnia", "greece", "athens", "slovenia", "albania", "bulgaria", "macedonia", "balkans"] },
-    /* Listed on /our-regions/ without direct TikTok link yet */
-    { code: "DE+", name: "DACH Region (DE / AT / CH / LI)", countries: "Germany, Austria, Switzerland, Liechtenstein", url: null, keywords: ["germany", "berlin", "austria", "vienna", "switzerland", "zurich", "liechtenstein", "dach"] },
-    { code: "ES+", name: "Spain & Andorra", countries: "Spain, Andorra (noted as a major Boss Live community)", url: null, keywords: ["spain", "madrid", "barcelona", "andorra"] },
-    { code: "PT+", name: "Portugal & Lusophone Markets", countries: "Portugal, Angola, Cape Verde, etc.", url: null, keywords: ["portugal", "lisbon", "angola", "cape verde"] },
-    { code: "SE+", name: "Nordics", countries: "Denmark, Finland, Greenland, Iceland, Norway, Sweden", url: null, keywords: ["sweden", "stockholm", "norway", "denmark", "finland", "iceland", "nordics"] },
-    { code: "NL", name: "Netherlands", countries: "Netherlands", url: null, keywords: ["netherlands", "holland", "amsterdam"] },
-    { code: "LATAM", name: "Latin America", countries: "17 Latin American countries", url: null, keywords: ["latam", "mexico", "colombia", "argentina", "chile", "peru", "latin america"] },
-    { code: "TW", name: "Taiwan", countries: "Taiwan", url: null, keywords: ["taiwan", "taipei"] },
-    { code: "TH", name: "Thailand", countries: "Thailand", url: null, keywords: ["thailand", "bangkok"] },
-  ],
-
-  stats: [
-    { label: "Managed TikTok LIVE Creators", value: "1,000+" },
-    { label: "Live Hours Streamed", value: "5,000+" },
-    { label: "Brands Trust Us", value: "100+" },
-    { label: "Followers Added (Growth)", value: "100M+" },
-    { label: "Views Generated", value: "500M+" },
-    { label: "3-Month Growth Highlight", value: "+600%" },
-  ],
-
-  testimonials: [
-    { name: "Shakeel Mehar804", role: "TikTok LIVE Creator", quote: "Clear guidance, improved growth and engagement, and responsive support." },
-    { name: "Khaani", role: "Lifestyle Content Creator", quote: "Turned TikTok time into a better earning opportunity with practical strategies." },
-    { name: "MANO", role: "TikTok LIVE Host", quote: "Real-time feedback on what works and what doesn't helped me grow faster." },
-    { name: "Ashu", role: "Beauty Influencer", quote: "Quick support, clear guidance, timely responses and real solutions." },
-    { name: "pyaribachi.804", role: "Social Media Creator", quote: "Beginner-friendly step-by-step support to go live confidently." },
-    { name: "Mishoooo Khalifaaaa", role: "Full-Time Content Creator", quote: "Fast replies, genuine support, and a team that guides you to win." },
-  ],
-
-  events: [
-    "Live Star Tournament (64 creators)",
-    "Elite Creator League (April 2026)",
-    "Boss Cricket League",
-  ],
-
-  careers: [
-    "Expert Video Editor",
-    "Content Writer",
-    "TikTok Content Creator",
-    "TikTok Host & Live Presenter",
-    "TikTok Live Creators",
-    "TikTok Technical Manager",
-  ],
-
-  marketingServices: [
-    { name: "Creative Strategy", detail: "Core messaging, campaign concepts, hooks and script ideas ('One Concept -> Three hooks -> Twelve cuts')." },
-    { name: "Web Design & Development", detail: "Websites & e-commerce stores on a 5-stage timeline (Week 0 to Week 6+), targeting Core Web Vitals benchmarks (1.4s LCP, 120ms INP, 0.03 CLS)." },
-    { name: "Performance & Paid Media", detail: "Multi-platform paid ad management (ad spend not included in agency fee; client retains ad account)." },
-    { name: "Social Media Management", detail: "Content planning, publishing, comment/DM management (2h target first response, 1h escalation), and reporting across PK/UAE (05:00–15:00 UTC), UK/EU (08:00–18:00 UTC), and US (13:00–23:00 UTC)." },
-    { name: "Search Engine Optimization (SEO)", detail: "Technical and on-page SEO (rankings and traffic are never guaranteed)." },
-    { name: "CRM Development & Deployment", detail: "Custom or adapted CRM setup, integrations, data migration, and team training." },
-  ],
+export const LINKS = {
+  home: `${SITE}/`,
+  about: `${SITE}/about-us/`,
+  contact: `${SITE}/contact-us/`,
+  regions: `${SITE}/our-regions/`,
+  live: `${SITE}/tiktok-live-content-creators/`,
+  adAccount: `${SITE}/tiktok-ads-account/`,
+  ads: `${SITE}/tiktok-ads-services/`,
+  fulfillment: `${SITE}/fulfillment-by-boss-ads-agency/`,
+  followers: `${SITE}/buy-tiktok-followers/`,
+  careers: `${SITE}/careers/`,
+  faqs: `${SITE}/faqs/`,
+  terms: `${SITE}/terms-conditions/`,
+  stories: `${SITE}/success-stories/`,
+  events: `${SITE}/live-star-tournament/`,
+  gifts: "https://www.tiktok.com/legal/page/global/virtual-items/en",
+  whatsapp: "https://whatsapp.com/channel/0029VbAxF7SIiRoqnL39jo3h",
 };
+
+export const CONTACT = {
+  email: "boss@bossliveagency.com",
+  phone: "+1 (310) 213-4420",
+  us: "535 Patrice Place, Gardena, CA 90248",
+  uk: "Morgan Reach House, 136 Hagley Road, Birmingham B16 9NX",
+  ukCompany: "WDHPDH LTD, No. 14695678",
+  usCompany: "Web Digital Hub Inc",
+};
+
+// [English, Roman Urdu, Arabic, solo creators get it too]
+export const COMPARISON = [
+  ["Paid through LIVE gifts", "LIVE gifts se kamai", "الربح من هدايا البث", true],
+  ["Official agency support", "Official agency support", "دعم رسمي من الوكالة", false],
+  ["1-on-1 coaching", "1-on-1 coaching", "تدريب فردي", false],
+  ["Direct TikTok feedback", "TikTok ka direct feedback", "ملاحظات مباشرة من تيك توك", false],
+  ["TikTok events and campaigns", "TikTok events aur campaigns", "فعاليات وحملات تيك توك", false],
+  ["Creator community", "Creator community", "مجتمع صنّاع المحتوى", false],
+  ["Early access to features", "Naye features pehle", "تجربة الميزات مبكرًا", false],
+  ["Chance to be featured", "Feature hone ka mauqa", "فرصة للظهور على تيك توك", false],
+];
+
+const t = (id) => `https://www.tiktok.com/t/${id}/`;
+
+// `places` are matched in chat; the first entry of each pair is the display name.
+// url: null means the site lists the region without an apply link.
+export const REGIONS = [
+  { code: "US+", name: "United States", url: t("ZTMFagshn"), places: { "United States": "usa|america|united states of america|new york|los angeles|california|texas|miami|chicago|amrika|امريكا|الولايات المتحده", "Puerto Rico": "", Guam: "", "American Samoa": "", "U.S. Virgin Islands": "us virgin islands|virgin islands", "Northern Mariana Islands": "" } },
+  { code: "UK+", name: "UK and Ireland", url: t("ZMSkbJMHc"), places: { "United Kingdom": "uk|england|britain|great britain|scotland|wales|northern ireland|london|birmingham|manchester|بريطانيا|المملكه المتحده|لندن|انجلترا", Ireland: "dublin|ايرلندا", Malta: "مالطا", Jersey: "", Guernsey: "", Gibraltar: "", "Isle of Man": "", "Congo - Kinshasa": "congo|kinshasa|drc" } },
+  { code: "MENA", name: "Middle East and North Africa", url: t("ZMSrbNp4k"), places: { "United Arab Emirates": "uae|dubai|abu dhabi|sharjah|ajman|emirates|الامارات|دبي|ابوظبي|ابو ظبي|الشارقه", "Saudi Arabia": "saudi|ksa|riyadh|jeddah|السعوديه|الرياض|جده", Qatar: "doha|قطر|الدوحه", Kuwait: "الكويت", Bahrain: "البحرين", Oman: "muscat|عمان|سلطنه عمان", Egypt: "cairo|مصر|القاهره", Jordan: "amman|الاردن", Iraq: "baghdad|العراق|بغداد", Lebanon: "beirut|لبنان|بيروت", Morocco: "casablanca|المغرب", Algeria: "الجزائر", Tunisia: "تونس", Libya: "ليبيا", Yemen: "اليمن", Sudan: "السودان", Somalia: "الصومال", Mauritania: "موريتانيا", Djibouti: "جيبوتي", Comoros: "جزر القمر", "Palestinian Territories": "palestine|gaza|فلسطين", "Middle East": "mena|gulf|north africa|الشرق الاوسط|الخليج" } },
+  { code: "BR", name: "Brazil", url: t("ZSBDE56sR"), places: { Brazil: "brasil|sao paulo|البرازيل" } },
+  { code: "AU+", name: "Australia and Pacific", url: t("ZSBAUtSk9"), places: { Australia: "sydney|melbourne|استراليا", "New Zealand": "auckland|نيوزيلندا", Fiji: "", "Papua New Guinea": "", Samoa: "", Tonga: "", Vanuatu: "", "Solomon Islands": "", Kiribati: "", Micronesia: "", Palau: "", Nauru: "", Tuvalu: "", "Marshall Islands": "", "Cook Islands": "" } },
+  { code: "JP", name: "Japan", url: t("ZMARLRR7a"), places: { Japan: "tokyo|osaka|اليابان" } },
+  { code: "KR", name: "South Korea", url: t("ZSBDoou27"), places: { "South Korea": "korea|seoul|كوريا" } },
+  { code: "ID", name: "Indonesia", url: t("ZMSBLX4xE"), places: { Indonesia: "jakarta|bali|اندونيسيا" } },
+  { code: "MY", name: "Malaysia", url: t("ZMSXDSwsW"), places: { Malaysia: "kuala lumpur|ماليزيا" } },
+  { code: "PH", name: "Philippines", url: t("ZSBU1QfK9"), places: { Philippines: "manila|cebu|الفلبين" } },
+  { code: "VN", name: "Vietnam", url: t("ZSBU1gbcR"), places: { Vietnam: "hanoi|ho chi minh|فيتنام" } },
+  { code: "CCA", name: "Caucasus and Central Asia", url: t("ZMARLA6sY"), places: { Armenia: "ارمينيا", Azerbaijan: "baku|اذربيجان", Belarus: "", Georgia: "tbilisi|جورجيا", Kazakhstan: "كازاخستان", Kyrgyzstan: "", Moldova: "", Tajikistan: "", Turkmenistan: "", Ukraine: "kyiv|اوكرانيا", Uzbekistan: "tashkent|اوزبكستان" } },
+  { code: "FR+", name: "France", url: t("ZSBDoUfay"), places: { France: "paris|فرنسا|باريس", Monaco: "موناكو", "French Guiana": "", "New Caledonia": "", "French Polynesia": "", "Réunion": "reunion" } },
+  { code: "PL", name: "Poland", url: t("ZSBU1obB8"), places: { Poland: "warsaw|بولندا" } },
+  { code: "IT+", name: "Italy", url: t("ZSBkWQjDj"), places: { Italy: "rome|milan|ايطاليا", "San Marino": "" } },
+  { code: "RO", name: "Romania", url: t("ZSBU1b7bL"), places: { Romania: "bucharest|رومانيا" } },
+  { code: "TR", name: "Türkiye", url: t("ZMSVc6W1U"), places: { "Türkiye": "turkey|turkiye|istanbul|ankara|تركيا|اسطنبول" } },
+  { code: "BK", name: "Balkans and Greece", url: t("ZMS3kqvvY"), places: { Greece: "athens|اليونان", Croatia: "كرواتيا", Serbia: "صربيا", Montenegro: "", "Bosnia and Herzegovina": "bosnia|البوسنه", Slovenia: "", Albania: "البانيا", Bulgaria: "بلغاريا", "North Macedonia": "macedonia" } },
+  { code: "DE+", name: "Germany, Austria and Switzerland", url: null, places: { Germany: "berlin|munich|deutschland|المانيا", Austria: "vienna|النمسا", Switzerland: "zurich|سويسرا", Liechtenstein: "" } },
+  { code: "ES+", name: "Spain", url: null, places: { Spain: "madrid|barcelona|اسبانيا", Andorra: "" } },
+  { code: "PT+", name: "Portugal and Lusophone Africa", url: null, places: { Portugal: "lisbon|البرتغال", Angola: "انغولا", "Cape Verde": "", "Equatorial Guinea": "", "Guinea-Bissau": "guinea bissau", Mozambique: "", "São Tomé and Príncipe": "sao tome" } },
+  { code: "SE+", name: "Nordics", url: null, places: { Sweden: "stockholm|السويد", Norway: "oslo|النرويج", Denmark: "copenhagen|الدنمارك", Finland: "helsinki|فنلندا", Iceland: "ايسلندا", Greenland: "" } },
+  { code: "NL", name: "Netherlands", url: null, places: { Netherlands: "holland|amsterdam|هولندا" } },
+  { code: "LATAM", name: "Latin America", url: null, places: { Mexico: "المكسيك", Argentina: "الارجنتين", Colombia: "كولومبيا", Chile: "تشيلي", Peru: "", Venezuela: "", Ecuador: "", Bolivia: "", Uruguay: "", Paraguay: "", Panama: "", "Costa Rica": "", "Dominican Republic": "", Guatemala: "", Honduras: "", Nicaragua: "", "El Salvador": "", "Latin America": "latam" } },
+  { code: "TW", name: "Taiwan", url: null, places: { Taiwan: "taipei|تايوان" } },
+  { code: "TH", name: "Thailand", url: null, places: { Thailand: "bangkok|تايلاند" } },
+];
+
+// Not on the published regions list.
+export const UNLISTED = {
+  Pakistan: "lahore|karachi|islamabad|rawalpindi|faisalabad|multan|peshawar|باكستان|پاکستان",
+  India: "delhi|mumbai|الهند", Bangladesh: "dhaka|بنغلاديش", "Sri Lanka": "", Nepal: "", Afghanistan: "kabul|افغانستان",
+  Canada: "toronto|كندا", Nigeria: "lagos|نيجيريا", Ghana: "", Kenya: "nairobi", "South Africa": "", Ethiopia: "",
+  Russia: "moscow|روسيا", China: "الصين", "Hong Kong": "", Singapore: "سنغافوره", Belgium: "بلجيكا", Czechia: "czech republic|czech", Hungary: "", Syria: "سوريا", Iran: "ايران", Israel: "",
+};
+
+// Short brief for the AI model. Kept small: the free tier counts tokens per minute.
+export const AI_BRIEF = `
+Agency: BOSS LIVE AGENCY, led by Boss Naveed. Legal entities on its site: ${CONTACT.ukCompany} (Birmingham, UK) and ${CONTACT.usCompany} (Gardena, California).
+It is first of all a TikTok LIVE creator agency: assume the user is a creator or wants to become one. Services for brands are secondary.
+CREATORS: Joining is free. Requirements: active TikTok account, one account per creator, no experience needed. Age 18+. The US terms accept 16+ with signed parental consent, but TikTok only allows receiving gifts from 18. Followers: the LIVE creators page says at least 20k, the general FAQ states no minimum, so confirm with the team.
+Gifts: viewers send gifts, TikTok converts them to Diamonds at a rate it sets, creators withdraw them as money.
+Competitions: Live Star Tournament (64 creators, knockout LIVE matches), Elite Creator League (April 2026, won by jutti.910), Boss Cricket League.
+Creators get 1-on-1 coaching, official support, direct TikTok feedback, events and campaigns, community, early features. No fixed streaming hours are published; consistency is asked for. Income is not guaranteed.
+How to join: apply through the regional TikTok link, or the contact form if the region has none. No link yet: Latin America, Taiwan, Thailand, Germany/Austria/Switzerland, Spain, Portugal, Nordics, Netherlands. Pakistan, India and Canada are not on the published list; use the contact form.
+Commission: 10-50% of brand deals the agency arranges. No rate for LIVE gifts is published. Payout within 30 days of the agency receiving cleared funds. Leaving: 30 days' written notice; the creator keeps the account. TikTok has its own release process; its timing is not confirmed here. Exclusivity only if in a signed agreement.
+FOR BRANDS. Ad accounts: no account fee, no spend limit, 55+ markets including US, UK, EU, CA. Top up by Wise, Payoneer or bank transfer; instant top-up is in PKR at the agency's rate. If TikTok closes an account for a policy violation, its funds are frozen.
+OTHER: storage, packing and shipping for brands; follower and view packages of 10k, 50k, 100k; web design, SEO, paid media, social media, CRM. Careers are fully remote.
+SUPPORT: 24/7, WhatsApp usually under 2 hours. Email ${CONTACT.email}, phone ${CONTACT.phone}.
+`.trim();
